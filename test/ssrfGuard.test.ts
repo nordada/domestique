@@ -7,7 +7,7 @@ test("isBlockedIp rejects IPv4 loopback, RFC1918 private ranges, and link-local 
   assert.equal(isBlockedIp("10.0.0.5"), true);
   assert.equal(isBlockedIp("172.16.0.1"), true);
   assert.equal(isBlockedIp("172.31.255.255"), true);
-  assert.equal(isBlockedIp("192.168.1.24"), true); // this project's own TOWER LAN IP, notably
+  assert.equal(isBlockedIp("192.168.1.10"), true); // a typical home-LAN address
   assert.equal(isBlockedIp("169.254.169.254"), true); // the classic cloud-metadata address
   assert.equal(isBlockedIp("100.64.0.1"), true); // CGNAT
 });
@@ -47,7 +47,7 @@ test("isBlockedIp fails closed on something that isn't a recognizable IP at all"
 });
 
 test("assertPublicHostname rejects a literal private/loopback IP address directly, with no DNS lookup needed", async () => {
-  await assert.rejects(assertPublicHostname("192.168.1.24"), /refusing to fetch/);
+  await assert.rejects(assertPublicHostname("192.168.1.10"), /refusing to fetch/);
   await assert.rejects(assertPublicHostname("127.0.0.1"), /refusing to fetch/);
 });
 

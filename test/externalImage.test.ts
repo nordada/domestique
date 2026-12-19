@@ -27,7 +27,7 @@ test("fetchExternalImage rejects a private/loopback URL before making any reques
   // actual default (assertPublicHostname), proving production behavior
   // really does reject these outright with zero network calls.
   await assert.rejects(fetchExternalImage("http://127.0.0.1:1/x.png"), /refusing to fetch/);
-  await assert.rejects(fetchExternalImage("http://192.168.1.24/x.png"), /refusing to fetch/);
+  await assert.rejects(fetchExternalImage("http://192.168.1.10/x.png"), /refusing to fetch/);
   await assert.rejects(fetchExternalImage("http://169.254.169.254/latest/meta-data/"), /refusing to fetch/);
 });
 
@@ -58,7 +58,7 @@ test("fetchExternalImage follows a redirect chain and re-validates each hop's ho
   // how an otherwise-blocked fetch could be smuggled through if only the
   // first host were checked.
   const stub = await withStub((req, res) => {
-    res.writeHead(302, { Location: "http://192.168.1.24/internal.png" });
+    res.writeHead(302, { Location: "http://192.168.1.10/internal.png" });
     res.end();
   });
   const hostCheck = async (hostname: string) => {

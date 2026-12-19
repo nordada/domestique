@@ -16,14 +16,14 @@ test("plexConfigFromEnv returns null unless URL, token, and section id are all s
     delete process.env.PLEX_LIBRARY_ROOT;
     assert.equal(plexConfigFromEnv("/library"), null);
 
-    process.env.PLEX_URL = "http://192.168.1.24:32400/";
+    process.env.PLEX_URL = "http://192.168.1.10:32400/";
     process.env.PLEX_TOKEN = "abc123";
     assert.equal(plexConfigFromEnv("/library"), null); // still missing section id
 
     process.env.PLEX_SECTION_ID = "5";
     const config = plexConfigFromEnv("/library");
     assert.ok(config);
-    assert.equal(config?.url, "http://192.168.1.24:32400"); // trailing slash stripped
+    assert.equal(config?.url, "http://192.168.1.10:32400"); // trailing slash stripped
     assert.equal(config?.token, "abc123");
     assert.equal(config?.sectionId, "5");
     assert.equal(config?.libraryRoot, "/library"); // falls back to LIBRARY_ROOT
@@ -40,9 +40,9 @@ test("plexConfigFromEnv returns null unless URL, token, and section id are all s
 });
 
 test("plexLibraryUrl builds a direct link to the configured section using the server's machineIdentifier", () => {
-  const plex = { url: "http://192.168.1.24:32400", token: "abc123", sectionId: "35", libraryRoot: "/library" };
+  const plex = { url: "http://192.168.1.10:32400", token: "abc123", sectionId: "35", libraryRoot: "/library" };
   assert.equal(
     plexLibraryUrl(plex, "deadbeef1234"),
-    "http://192.168.1.24:32400/web/index.html#!/media/deadbeef1234/com.plexapp.plugins.library?source=35"
+    "http://192.168.1.10:32400/web/index.html#!/media/deadbeef1234/com.plexapp.plugins.library?source=35"
   );
 });

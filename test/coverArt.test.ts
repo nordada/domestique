@@ -332,7 +332,7 @@ test("POST /api/cover-art/logo/from-external-url validates its inputs the same w
     const privateAddressRes = await fetch(`${baseUrl}/api/cover-art/logo/from-external-url?showId=tdf`, {
       method: "POST",
       headers: { Authorization: auth, "Content-Type": "application/json" },
-      body: JSON.stringify({ url: "http://192.168.1.24/some-logo.png" }),
+      body: JSON.stringify({ url: "http://192.168.1.10/some-logo.png" }),
     });
     assert.equal(privateAddressRes.status, 502);
     const body = (await privateAddressRes.json()) as { error: string };

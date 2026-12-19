@@ -43,7 +43,7 @@ test("loadSettings seeds a missing path from the current env vars", async () => 
 
   withEnv(
     {
-      PLEX_URL: "http://192.168.1.24:32400",
+      PLEX_URL: "http://192.168.1.10:32400",
       PLEX_TOKEN: "abc123",
       PLEX_SECTION_ID: "5",
       DISCORD_WEBHOOK_URL: "https://discord.example/webhook",
@@ -52,7 +52,7 @@ test("loadSettings seeds a missing path from the current env vars", async () => 
     () => {
       const settings = loadSettings(settingsPath, "/library");
       assert.deepEqual(settings.plex, {
-        url: "http://192.168.1.24:32400",
+        url: "http://192.168.1.10:32400",
         token: "abc123",
         sectionId: "5",
         libraryRoot: "/library",
